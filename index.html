@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dragon Ball Sparking Zero - V25 | Bokurano</title>
+<link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+
+<!-- MAIN MENU (Title Screen) -->
+<div id="mainMenu" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:2000;background:linear-gradient(135deg,#0a0a1a,#1a0a2a,#0a1a2a) center/cover no-repeat,#000">
+<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:20px">
+<h1 style="font-size:3.2em;color:#fff;text-shadow:0 0 30px #ff6b00,0 0 60px #f00;margin-bottom:5px;animation:glow 2s ease-in-out infinite;font-family:'Arial Black',sans-serif;letter-spacing:3px">DRAGON BALL</h1>
+<h2 style="font-size:1.8em;color:#ffd700;text-shadow:0 0 20px #f80;margin-bottom:30px;font-family:'Arial Black',sans-serif;letter-spacing:6px">SPARKING ZERO</h2>
+<div style="margin-bottom:15px;width:500px;max-width:90vw">
+<input id="playerNameInput" type="text" placeholder="Digite seu nome..." maxlength="20"
+  style="width:100%;padding:12px;background:rgba(0,0,0,.6);border:2px solid rgba(255,215,0,.5);border-radius:8px;color:#ffd700;font-size:1em;font-family:'Arial Black',sans-serif;text-align:center;outline:none;letter-spacing:1px">
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;width:500px;max-width:90vw" id="menuBtnsDiv">
+<button onclick="if(typeof startMusic==='function')startMusic();startMode('vscpu')" style="background:linear-gradient(135deg,rgba(255,100,0,.3),rgba(255,0,0,.2));color:#fff;font-size:1.15em;font-weight:bold;padding:14px;border:2px solid rgba(255,215,0,.5);border-radius:8px;cursor:pointer;font-family:'Arial Black',sans-serif;letter-spacing:2px">VS CPU</button>
+<button onclick="if(typeof startMusic==='function')startMusic();startMode('local')" style="background:linear-gradient(135deg,rgba(255,100,0,.3),rgba(255,0,0,.2));color:#fff;font-size:1.15em;font-weight:bold;padding:14px;border:2px solid rgba(255,215,0,.5);border-radius:8px;cursor:pointer;font-family:'Arial Black',sans-serif;letter-spacing:2px">LOCAL (2P)</button>
+<button onclick="if(typeof startMusic==='function')startMusic();startMode('story')" style="background:linear-gradient(135deg,rgba(0,100,255,.3),rgba(0,50,200,.2));color:#ffd700;font-size:1.15em;font-weight:bold;padding:14px;border:2px solid rgba(255,215,0,.5);border-radius:8px;cursor:pointer;font-family:'Arial Black',sans-serif;letter-spacing:2px;grid-column:span 2">MODO HISTORIA</button>
+<button onclick="if(typeof startMusic==='function')startMusic();if(typeof startOnlineMode==='function')startOnlineMode();else alert('Modo online carregando...')" style="background:linear-gradient(135deg,rgba(0,200,100,.3),rgba(0,150,50,.2));color:#4f4;font-size:1.15em;font-weight:bold;padding:14px;border:2px solid rgba(0,255,100,.5);border-radius:8px;cursor:pointer;font-family:'Arial Black',sans-serif;letter-spacing:2px">ONLINE</button>
+<button onclick="alert('Em breve!')" style="background:rgba(255,255,255,.05);color:rgba(255,255,255,.4);font-size:1em;font-weight:bold;padding:12px;border:2px solid rgba(255,215,0,.15);border-radius:8px;cursor:pointer;font-family:'Arial Black',sans-serif;letter-spacing:2px">TORNEIO</button>
+<button onclick="if(typeof showComboList==='function')showComboList()" style="background:linear-gradient(135deg,rgba(200,0,200,.3),rgba(150,0,150,.2));color:#f0f;font-size:1.15em;font-weight:bold;padding:14px;border:2px solid rgba(200,0,200,.5);border-radius:8px;cursor:pointer;font-family:'Arial Black',sans-serif;letter-spacing:2px">COMBOS</button>
+<button onclick="if(typeof showSettings==='function')showSettings();else alert('Aguarde carregar!')" style="background:linear-gradient(135deg,rgba(100,100,100,.3),rgba(60,60,60,.2));color:#ccc;font-size:1.15em;font-weight:bold;padding:14px;border:2px solid rgba(255,255,255,.3);border-radius:8px;cursor:pointer;font-family:'Arial Black',sans-serif;letter-spacing:2px">CONFIG</button>
+</div>
+<button id="muteBtn" onclick="if(typeof startMusic==='function')startMusic();if(typeof toggleMenuMusic==='function')toggleMenuMusic()" style="margin-top:15px;background:rgba(255,255,255,.1);color:#ffd700;border:1px solid #ffd700;padding:8px 20px;border-radius:8px;cursor:pointer;font-family:Arial Black,sans-serif;font-size:.8em;letter-spacing:1px">MUSICA: ON</button>
+<div style="color:rgba(255,255,255,.3);font-size:.6em;margin-top:10px">83 Personagens | V25 Full Stack Edition</div>
+</div></div>
+
+<!-- MENU DE SELECAO (Character Select) -->
+<div id="menu" style="display:none">
+<h1>DRAGON BALL SPARKING ZERO</h1>
+<div class="inst">
+WASD=Mover | SPACE=Pular | R=Carregar Ki<br>
+MOUSE ESQ=Soco/Chute | SEGURAR ESQ=Charge Attack | MOUSE DIR=Ki Blast<br>
+1=Kamehameha | 2=Teletransporte | 3=Dragon Rush | 4=Barreira
+</div>
+
+<!-- SEARCH -->
+<div style="text-align:center;margin:8px auto 4px;max-width:900px">
+<input id="charSearch" type="text" placeholder="Pesquisar... (ex: Goku, Vegeta, Android)"
+  style="width:60%;padding:8px 14px;font-size:1em;border-radius:20px;border:2px solid #ffd700;background:#111;color:#fff;outline:none;box-shadow:0 0 10px #ffd700aa"
+  oninput="filterChars(this.value)"
+  onkeydown="event.stopPropagation()"
+  onkeyup="event.stopPropagation()">
+</div>
+
+<!-- CHARACTER GRID -->
+<div class="cg" id="cg"></div>
+
+<!-- MAP SELECT -->
+<div id="mapSelect" style="text-align:center;margin:10px auto;max-width:900px">
+<div style="color:#ffd700;font-size:1.1em;font-weight:bold;text-shadow:0 0 10px #f80;margin-bottom:8px">SELECIONE O MAPA</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">
+<div class="mapCard mapSel" data-map="dekudark" onclick="selMap(this)" style="background:linear-gradient(135deg,#1a1a2e,#0a0a15);border:3px solid #ffd700;border-radius:8px;padding:10px 16px;cursor:pointer;min-width:130px;text-align:center">
+<div style="color:#fff;font-weight:bold;font-size:.85em">Deku Dark</div>
+<div style="color:#888;font-size:.65em">Chuva & Relampagos</div></div>
+<div class="mapCard" data-map="namek" onclick="selMap(this)" style="background:linear-gradient(135deg,#0a2a1a,#1a4a2a);border:3px solid transparent;border-radius:8px;padding:10px 16px;cursor:pointer;min-width:130px;text-align:center">
+<div style="color:#4f4;font-weight:bold;font-size:.85em">Planeta Namek</div>
+<div style="color:#888;font-size:.65em">Ceu verde</div></div>
+<div class="mapCard" data-map="desert" onclick="selMap(this)" style="background:linear-gradient(135deg,#3a2a1a,#5a4a2a);border:3px solid transparent;border-radius:8px;padding:10px 16px;cursor:pointer;min-width:130px;text-align:center">
+<div style="color:#fa0;font-weight:bold;font-size:.85em">Deserto Saiyan</div>
+<div style="color:#888;font-size:.65em">Areia & sol</div></div>
+<div class="mapCard" data-map="space" onclick="selMap(this)" style="background:linear-gradient(135deg,#05051a,#0a0a2a);border:3px solid transparent;border-radius:8px;padding:10px 16px;cursor:pointer;min-width:130px;text-align:center">
+<div style="color:#88f;font-weight:bold;font-size:.85em">Torneio do Poder</div>
+<div style="color:#888;font-size:.65em">Arena no espaco</div></div>
+<div class="mapCard" data-map="cell" onclick="selMap(this)" style="background:linear-gradient(135deg,#1a2a1a,#2a3a2a);border:3px solid transparent;border-radius:8px;padding:10px 16px;cursor:pointer;min-width:130px;text-align:center">
+<div style="color:#8f8;font-weight:bold;font-size:.85em">Arena do Cell</div>
+<div style="color:#888;font-size:.65em">Torneio classico</div></div>
+<div class="mapCard" data-map="hyperbolic" onclick="selMap(this)" style="background:linear-gradient(135deg,#eee,#aaa);border:3px solid transparent;border-radius:8px;padding:10px 16px;cursor:pointer;min-width:130px;text-align:center">
+<div style="color:#333;font-weight:bold;font-size:.85em">Sala do Tempo</div>
+<div style="color:#666;font-size:.65em">Vazio infinito</div></div>
+</div></div>
+
+<button class="sb" id="sb">START BATTLE!</button>
+</div>
+
+<!-- HUD -->
+<div class="hud" id="hud">
+<!-- P1 HUD (left) - Sparking Zero style -->
+<div class="sz-hud sz-left">
+ <div class="sz-name" id="n1">P1</div>
+ <div class="sz-bars" id="sz-hp1">
+  <div class="sz-bar-row"><div class="sz-bar sz-bar-n" id="hp1bar10wrap"><div class="sz-fill" id="hp1bar10" style="background:linear-gradient(90deg,#00ee00,#fff3);width:100%"></div></div><div class="sz-bar-label" id="hp1lbl10">10</div></div>
+  <div class="sz-bar-row"><div class="sz-bar sz-bar-n" id="hp1bar9wrap"><div class="sz-fill" id="hp1bar9" style="background:linear-gradient(90deg,#22dd00,#fff3);width:100%"></div></div><div class="sz-bar-label" id="hp1lbl9">9</div></div>
+  <div class="sz-bar-row"><div class="sz-bar sz-bar-n" id="hp1bar8wrap"><div class="sz-fill" id="hp1bar8" style="background:linear-gradient(90deg,#66cc00,#fff3);width:100%"></div></div><div class="sz-bar-label" id="hp1lbl8">8</div></div>
+  <div class="sz-bar-row"><div class="sz-bar sz-bar-n" id="hp1bar7wrap"><div class="sz-fill" id="hp1bar7" style="background:linear-gradient(90deg,#99bb00,#fff3);width:100%"></div></div><div class="sz-bar-label" id="hp1lbl7">7</div></div>
+  <div class="sz-bar-row"><div class="sz-bar sz-bar-n" id="hp1bar6wrap"><div class="sz-fill" id="hp1bar6" style="background:linear-gradient(90deg,#ccaa00,#fff3);width:100%"></div></div><div class="sz-bar-label" id="hp1lbl6">6</div></div>
+  <div class="sz-bar-row"><div class="sz-bar sz-bar-n" id="hp1bar5wrap"><div class="sz-fill" id="hp1bar5" style="background:linear-gradient(90deg,#ee8800,#fff3);width:100%"></div></div><div class="sz-bar-label" id="hp1lbl5">5</div></div>
+  <div class="sz-bar-row"><div class="sz-bar sz-bar-n" id="hp1bar4wrap"><div class="sz-fill" id="hp1bar4" style="background:linear-gradient(90deg,#ff6600,#fff3);width:100%"></div></div><div class="sz-bar-label" id="hp1lbl4">4</div></div>
+  <div class="sz-bar-row"><div class="sz-bar sz-bar-n" id="hp1bar3wrap"><div class="sz-fill" id="hp1bar3" style="background:linear-gradient(90deg,#ff4400,#fff3);width:100%"></div></div><div class="sz-bar-label" id="hp1lbl3">3</div></div>
+  <div class="sz-bar-row"><div class="sz-bar sz-bar-n" id="hp1bar2wrap"><div class="sz-fill" id="hp1bar2" style="background:linear-gradient(90deg,#ff2200,#fff3);width:100%"></div></div><div class="sz-bar-label" id="hp1lbl2">2</div></div>
+  <div class="sz-bar-row"><div class="sz-bar sz-bar-n" id="hp1bar1wrap"><div class="sz-fill" id="hp1bar1" style="background:linear-gradient(90deg,#ff0000,#fff3);width:100%"></div></div><div class="sz-bar-label" id="hp1lbl1">1</div></div>
+ </div>
+ <div class="sz-ki-row"><span class="sz-ki-label">KI</span><div class="sz-ki-bar"><div class="sz-ki-fill" id="ki1"></div></div></div>
+ <div id="guardBar1" style="display:none;margin-top:3px"><span style="font-family:Arial Black,sans-serif;font-size:0.6em;color:#00ccff;letter-spacing:1px">GUARD</span><div style="background:#111;border:1px solid #0cf;border-radius:4px;height:8px;width:120px;overflow:hidden;display:inline-block;vertical-align:middle;margin-left:4px"><div id="guardFill1" style="height:100%;width:100%;background:linear-gradient(90deg,#0cf,#07f);transition:width 0.1s"></div></div></div>
+ <div id="transBarWrap1" style="display:none;margin-top:5px"><div style="display:flex;align-items:center;gap:6px"><span style="font-family:'Arial Black',sans-serif;font-size:0.6em;color:#ffcc00;text-shadow:0 0 6px #ff8800;letter-spacing:1px;min-width:28px">TRANS</span><div style="flex:1;height:8px;background:rgba(0,0,0,.6);border:1px solid rgba(255,200,0,.4);border-radius:4px;overflow:hidden"><div id="transFill1" style="height:100%;width:0%;background:linear-gradient(90deg,#ff6600,#ffcc00,#fff);box-shadow:0 0 8px #ffcc00;transition:width .15s"></div></div><span id="transLabel1" style="font-family:'Arial Black',sans-serif;font-size:0.55em;color:rgba(255,200,0,.6);min-width:30px;text-align:right">0%</span></div></div>
+ <div style="display:none"><div id="hp1" style="width:100%"></div><span id="hp1txt"></span></div>
+</div>
+<!-- P2 HUD (right) -->
+<div class="sz-hud sz-right">
+ <div class="sz-name sz-name-right" id="n2">CPU</div>
+ <div class="sz-bars" id="sz-hp2">
+  <div class="sz-bar-row sz-row-right"><div class="sz-bar-label" id="hp2lbl10">10</div><div class="sz-bar sz-bar-n" id="hp2bar10wrap"><div class="sz-fill sz-fill-right" id="hp2bar10" style="background:linear-gradient(270deg,#00ee00,#fff3);width:100%"></div></div></div>
+  <div class="sz-bar-row sz-row-right"><div class="sz-bar-label" id="hp2lbl9">9</div><div class="sz-bar sz-bar-n" id="hp2bar9wrap"><div class="sz-fill sz-fill-right" id="hp2bar9" style="background:linear-gradient(270deg,#22dd00,#fff3);width:100%"></div></div></div>
+  <div class="sz-bar-row sz-row-right"><div class="sz-bar-label" id="hp2lbl8">8</div><div class="sz-bar sz-bar-n" id="hp2bar8wrap"><div class="sz-fill sz-fill-right" id="hp2bar8" style="background:linear-gradient(270deg,#66cc00,#fff3);width:100%"></div></div></div>
+  <div class="sz-bar-row sz-row-right"><div class="sz-bar-label" id="hp2lbl7">7</div><div class="sz-bar sz-bar-n" id="hp2bar7wrap"><div class="sz-fill sz-fill-right" id="hp2bar7" style="background:linear-gradient(270deg,#99bb00,#fff3);width:100%"></div></div></div>
+  <div class="sz-bar-row sz-row-right"><div class="sz-bar-label" id="hp2lbl6">6</div><div class="sz-bar sz-bar-n" id="hp2bar6wrap"><div class="sz-fill sz-fill-right" id="hp2bar6" style="background:linear-gradient(270deg,#ccaa00,#fff3);width:100%"></div></div></div>
+  <div class="sz-bar-row sz-row-right"><div class="sz-bar-label" id="hp2lbl5">5</div><div class="sz-bar sz-bar-n" id="hp2bar5wrap"><div class="sz-fill sz-fill-right" id="hp2bar5" style="background:linear-gradient(270deg,#ee8800,#fff3);width:100%"></div></div></div>
+  <div class="sz-bar-row sz-row-right"><div class="sz-bar-label" id="hp2lbl4">4</div><div class="sz-bar sz-bar-n" id="hp2bar4wrap"><div class="sz-fill sz-fill-right" id="hp2bar4" style="background:linear-gradient(270deg,#ff6600,#fff3);width:100%"></div></div></div>
+  <div class="sz-bar-row sz-row-right"><div class="sz-bar-label" id="hp2lbl3">3</div><div class="sz-bar sz-bar-n" id="hp2bar3wrap"><div class="sz-fill sz-fill-right" id="hp2bar3" style="background:linear-gradient(270deg,#ff4400,#fff3);width:100%"></div></div></div>
+  <div class="sz-bar-row sz-row-right"><div class="sz-bar-label" id="hp2lbl2">2</div><div class="sz-bar sz-bar-n" id="hp2bar2wrap"><div class="sz-fill sz-fill-right" id="hp2bar2" style="background:linear-gradient(270deg,#ff2200,#fff3);width:100%"></div></div></div>
+  <div class="sz-bar-row sz-row-right"><div class="sz-bar-label" id="hp2lbl1">1</div><div class="sz-bar sz-bar-n" id="hp2bar1wrap"><div class="sz-fill sz-fill-right" id="hp2bar1" style="background:linear-gradient(270deg,#ff0000,#fff3);width:100%"></div></div></div>
+ </div>
+ <div class="sz-ki-row"><span class="sz-ki-label">KI</span><div class="sz-ki-bar"><div class="sz-ki-fill" id="ki2"></div></div></div>
+ <div id="transBarWrap2" style="display:none;margin-top:5px"><div style="display:flex;align-items:center;gap:6px"><span id="transLabel2" style="font-family:Arial Black,sans-serif;font-size:0.55em;color:rgba(100,200,255,.6);min-width:30px;text-align:left">0%</span><div style="flex:1;height:8px;background:rgba(0,0,0,.6);border:1px solid rgba(100,200,255,.4);border-radius:4px;overflow:hidden"><div id="transFill2" style="height:100%;width:0%;float:right;background:linear-gradient(270deg,#0066ff,#00ccff,#fff);box-shadow:0 0 8px #00aaff;transition:width .15s"></div></div><span style="font-family:Arial Black,sans-serif;font-size:0.6em;color:#00ccff;letter-spacing:1px;min-width:28px;text-align:right">TRANS</span></div></div>
+ <div style="display:none"><div id="hp2" style="width:100%"></div><span id="hp2txt"></span></div>
+</div>
+</div>
+
+<!-- POWER LEVEL GAUGE -->
+<div id="powerGauge" style="position:fixed;bottom:15px;left:50%;transform:translateX(-50%);z-index:150;pointer-events:none;display:none;text-align:center">
+  <svg id="powerGaugeSvg" width="90" height="90" viewBox="0 0 90 90" style="filter:drop-shadow(0 0 8px rgba(255,200,0,.6))">
+    <circle cx="45" cy="45" r="38" fill="none" stroke="rgba(255,200,0,.15)" stroke-width="6"/>
+    <circle id="pgArc" cx="45" cy="45" r="38" fill="none" stroke="#ffd700" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 239" style="transform:rotate(-90deg);transform-origin:45px 45px;transition:stroke-dasharray .3s"/>
+    <circle cx="45" cy="45" r="30" fill="rgba(0,0,0,.7)" stroke="rgba(255,200,0,.2)" stroke-width="1"/>
+    <text x="45" y="40" text-anchor="middle" fill="#ffd700" font-family="Arial Black,sans-serif" font-size="7" font-weight="900">POWER</text>
+    <text id="pgNum" x="45" y="52" text-anchor="middle" fill="#fff" font-family="Arial Black,sans-serif" font-size="11" font-weight="900">0</text>
+    <text x="45" y="63" text-anchor="middle" fill="rgba(255,200,0,.6)" font-family="Arial Black,sans-serif" font-size="5">LEVEL</text>
+  </svg>
+</div>
+
+<!-- RADAR CHARTS -->
+<div id="radarP1" style="position:fixed;bottom:10px;left:8px;z-index:150;pointer-events:none;display:none">
+  <svg width="110" height="110" viewBox="0 0 110 110" style="filter:drop-shadow(0 0 6px rgba(0,150,255,.5))">
+    <polygon id="rg1_100" points="" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
+    <polygon id="rg1_75" points="" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
+    <polygon id="rg1_50" points="" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
+    <polygon id="rg1_25" points="" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
+    <line id="ra1_0" x1="55" y1="55" x2="55" y2="55" stroke="rgba(255,255,255,.15)" stroke-width="1"/>
+    <line id="ra1_1" x1="55" y1="55" x2="55" y2="55" stroke="rgba(255,255,255,.15)" stroke-width="1"/>
+    <line id="ra1_2" x1="55" y1="55" x2="55" y2="55" stroke="rgba(255,255,255,.15)" stroke-width="1"/>
+    <line id="ra1_3" x1="55" y1="55" x2="55" y2="55" stroke="rgba(255,255,255,.15)" stroke-width="1"/>
+    <line id="ra1_4" x1="55" y1="55" x2="55" y2="55" stroke="rgba(255,255,255,.15)" stroke-width="1"/>
+    <polygon id="rd1" points="" fill="rgba(0,150,255,.25)" stroke="#4af" stroke-width="1.5"/>
+    <text id="rl1_0" x="55" y="8" text-anchor="middle" fill="rgba(255,255,255,.7)" font-family="Arial,sans-serif" font-size="7">STR</text>
+    <text id="rl1_1" x="100" y="35" text-anchor="start" fill="rgba(255,255,255,.7)" font-family="Arial,sans-serif" font-size="7">SPD</text>
+    <text id="rl1_2" x="90" y="90" text-anchor="start" fill="rgba(255,255,255,.7)" font-family="Arial,sans-serif" font-size="7">KI</text>
+    <text id="rl1_3" x="10" y="90" text-anchor="end" fill="rgba(255,255,255,.7)" font-family="Arial,sans-serif" font-size="7">DEF</text>
+    <text id="rl1_4" x="10" y="35" text-anchor="end" fill="rgba(255,255,255,.7)" font-family="Arial,sans-serif" font-size="7">RES</text>
+    <text x="55" y="104" text-anchor="middle" fill="rgba(0,150,255,.8)" font-family="Arial Black,sans-serif" font-size="6">P1</text>
+  </svg>
+</div>
+<div id="radarP2" style="position:fixed;bottom:10px;right:8px;z-index:150;pointer-events:none;display:none">
+  <svg width="110" height="110" viewBox="0 0 110 110" style="filter:drop-shadow(0 0 6px rgba(255,50,50,.5))">
+    <polygon id="rg2_100" points="" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
+    <polygon id="rg2_75" points="" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
+    <polygon id="rg2_50" points="" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
+    <polygon id="rg2_25" points="" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
+    <line id="ra2_0" x1="55" y1="55" x2="55" y2="55" stroke="rgba(255,255,255,.15)" stroke-width="1"/>
+    <line id="ra2_1" x1="55" y1="55" x2="55" y2="55" stroke="rgba(255,255,255,.15)" stroke-width="1"/>
+    <line id="ra2_2" x1="55" y1="55" x2="55" y2="55" stroke="rgba(255,255,255,.15)" stroke-width="1"/>
+    <line id="ra2_3" x1="55" y1="55" x2="55" y2="55" stroke="rgba(255,255,255,.15)" stroke-width="1"/>
+    <line id="ra2_4" x1="55" y1="55" x2="55" y2="55" stroke="rgba(255,255,255,.15)" stroke-width="1"/>
+    <polygon id="rd2" points="" fill="rgba(255,50,50,.25)" stroke="#f64" stroke-width="1.5"/>
+    <text id="rl2_0" x="55" y="8" text-anchor="middle" fill="rgba(255,255,255,.7)" font-family="Arial,sans-serif" font-size="7">STR</text>
+    <text id="rl2_1" x="100" y="35" text-anchor="start" fill="rgba(255,255,255,.7)" font-family="Arial,sans-serif" font-size="7">SPD</text>
+    <text id="rl2_2" x="90" y="90" text-anchor="start" fill="rgba(255,255,255,.7)" font-family="Arial,sans-serif" font-size="7">KI</text>
+    <text id="rl2_3" x="10" y="90" text-anchor="end" fill="rgba(255,255,255,.7)" font-family="Arial,sans-serif" font-size="7">DEF</text>
+    <text id="rl2_4" x="10" y="35" text-anchor="end" fill="rgba(255,255,255,.7)" font-family="Arial,sans-serif" font-size="7">RES</text>
+    <text x="55" y="104" text-anchor="middle" fill="rgba(255,80,80,.8)" font-family="Arial Black,sans-serif" font-size="6">P2</text>
+  </svg>
+</div>
+
+<!-- GAME ELEMENTS -->
+<div id="charge"><div id="chargeFill"></div></div>
+<div id="ct"></div>
+<div id="ko"></div>
+<div id="ctrlHelp">P1: WASD=Mover | SPACE=Pular | R=Ki | Mouse=Atacar | 1234=Especiais</div>
+<div id="aura"></div>
+<div id="rightCharge"><div id="rightChargeFill"></div></div>
+<div id="dashFx"></div>
+<div id="tpFx"></div>
+<div id="specialBar">
+<span id="sp1" class="ready">1: Kamehameha (50Ki)</span>
+<span id="sp2" class="ready">2: Teletransporte (30Ki)</span>
+<span id="sp3" class="ready">3: Dragon Rush (40Ki)</span>
+<span id="sp4" class="ready">4: Barreira (25Ki)</span>
+</div>
+<canvas id="game"></canvas>
+
+<!-- LOADING SCREEN -->
+<div id="loadingScreen" style="position:fixed;top:0;left:0;width:100%;height:100%;background:#000;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center">
+  <h1 style="color:#ff6b00;font-family:Arial Black,sans-serif;font-size:2em;text-shadow:0 0 20px #ff6b00;margin-bottom:20px">DRAGON BALL SPARKING ZERO</h1>
+  <div style="width:300px;height:8px;background:#222;border-radius:4px;overflow:hidden;border:1px solid #444">
+    <div id="loadBar" style="width:0%;height:100%;background:linear-gradient(90deg,#ff6b00,#ffd700);transition:width 0.3s;border-radius:4px"></div>
+  </div>
+  <p id="loadText" style="color:#888;font-family:Arial,sans-serif;font-size:0.8em;margin-top:10px">Carregando...</p>
+</div>
+
+<!-- LIBRARIES -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/ColladaLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+
+<!-- THREE.JS POST-PROCESSING -->
+<script src="/js/modules/postprocessing.js"></script>
+<script src="/js/modules/unrealGraphics.js"></script>
+
+<!-- CHARACTER DATA (must load before game.js) -->
+<script src="/js/modules/characters.js"></script>
+<script src="/js/modules/mapSelection.js"></script>
+
+<!-- MAIN GAME ENGINE (contains audio, AI, abilities, arenas, projectiles, intro, stats) -->
+<script src="/js/modules/game.js"></script>
+
+<!-- ENHANCEMENT PLUGINS (add new features on top of game.js) -->
+<script src="/js/modules/enhancedRendering.js"></script>
+<script src="/js/modules/enhancedUI.js"></script>
+<script src="/js/modules/vfx.js"></script>
+<script src="/js/modules/szSystems.js"></script>
+<script src="/js/modules/newMechanics.js"></script>
+<script src="/js/modules/v27additions.js"></script>
+<script src="/js/modules/autoload.js"></script>
+
+<!-- LOADING MANAGER -->
+<script>
+(function(){
+  var bar = document.getElementById('loadBar');
+  var txt = document.getElementById('loadText');
+  var screen = document.getElementById('loadingScreen');
+  var steps = 0;
+  var total = 5;
+
+  function progress(msg) {
+    steps++;
+    var pct = Math.min(100, Math.round((steps/total)*100));
+    if(bar) bar.style.width = pct + '%';
+    if(txt) txt.textContent = msg;
+    if(steps >= total) {
+      setTimeout(function(){
+        if(screen) { screen.style.transition = 'opacity 0.5s'; screen.style.opacity = '0'; }
+        setTimeout(function(){ if(screen) screen.style.display = 'none'; }, 500);
+      }, 300);
+    }
+  }
+
+  window.addEventListener('load', function(){
+    progress('Modulos carregados...');
+    setTimeout(function(){ progress('Texturas prontas...'); }, 200);
+    setTimeout(function(){ progress('Audio pronto...'); }, 400);
+    setTimeout(function(){ progress('Arenas prontas...'); }, 600);
+    setTimeout(function(){ progress('Pronto!'); }, 800);
+  });
+
+  // Map selector
+  var mapSel = document.getElementById('mapSelect');
+  if(mapSel) {
+    mapSel.addEventListener('change', function(){
+      if(typeof selectedMap !== 'undefined') {
+        selectedMap = this.value;
+      }
+    });
+  }
+
+  // Search
+  var searchInput = document.getElementById('searchChar');
+  if(searchInput) {
+    searchInput.addEventListener('input', function(){
+      if(typeof filterChars === 'function') filterChars(this.value);
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

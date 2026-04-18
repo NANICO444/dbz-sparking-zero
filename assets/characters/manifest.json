@@ -1,0 +1,334 @@
+{
+  "Android 16": {
+    "texture": "/assets/characters/android_16.png",
+    "file": "android_16"
+  },
+  "Android 17": {
+    "texture": "/assets/characters/android_17.png",
+    "file": "android_17"
+  },
+  "Android 17 (Ranger)": {
+    "texture": "/assets/characters/android_17__ranger_.png",
+    "file": "android_17__ranger_"
+  },
+  "Android 18": {
+    "texture": "/assets/characters/android_18.png",
+    "file": "android_18"
+  },
+  "Android 18 (Casual)": {
+    "texture": "/assets/characters/android_18__casual_.png",
+    "file": "android_18__casual_"
+  },
+  "Android 21": {
+    "texture": "/assets/characters/android_21.png",
+    "file": "android_21"
+  },
+  "Android 21 (Lab Coat)": {
+    "texture": "/assets/characters/android_21__lab_coat_.png",
+    "file": "android_21__lab_coat_"
+  },
+  "Bardock (Base Form)": {
+    "texture": "/assets/characters/bardock__base_form_.png",
+    "file": "bardock__base_form_"
+  },
+  "Bardock (Super Saiyan)": {
+    "texture": "/assets/characters/bardock__super_saiyan_.png",
+    "file": "bardock__super_saiyan_"
+  },
+  "Beerus": {
+    "texture": "/assets/characters/beerus.png",
+    "file": "beerus"
+  },
+  "Broly (Base Form)": {
+    "texture": "/assets/characters/broly__base_form_.png",
+    "file": "broly__base_form_"
+  },
+  "Broly (Dragon Ball Super)": {
+    "texture": "/assets/characters/broly__dragon_ball_super_.png",
+    "file": "broly__dragon_ball_super_"
+  },
+  "Broly (Legendary Super Saiyan)": {
+    "texture": "/assets/characters/broly__legendary_super_saiyan_.png",
+    "file": "broly__legendary_super_saiyan_"
+  },
+  "Bulma": {
+    "texture": "/assets/characters/bulma.png",
+    "file": "bulma"
+  },
+  "Burter": {
+    "texture": "/assets/characters/burter.png",
+    "file": "burter"
+  },
+  "Captain Ginyu": {
+    "texture": "/assets/characters/captain_ginyu.png",
+    "file": "captain_ginyu"
+  },
+  "Caulifa": {
+    "texture": "/assets/characters/caulifa.png",
+    "file": "caulifa"
+  },
+  "Cell (Imperfect)": {
+    "texture": "/assets/characters/cell__imperfect_.png",
+    "file": "cell__imperfect_"
+  },
+  "Cell (Perfect)": {
+    "texture": "/assets/characters/cell__perfect_.png",
+    "file": "cell__perfect_"
+  },
+  "Chiaotzu": {
+    "texture": "/assets/characters/chiaotzu.png",
+    "file": "chiaotzu"
+  },
+  "Cooler (Final Form)": {
+    "texture": "/assets/characters/cooler__final_form_.png",
+    "file": "cooler__final_form_"
+  },
+  "Frieza (Final Form)": {
+    "texture": "/assets/characters/frieza__final_form_.png",
+    "file": "frieza__final_form_"
+  },
+  "Frieza (First Form)": {
+    "texture": "/assets/characters/frieza__first_form_.png",
+    "file": "frieza__first_form_"
+  },
+  "Frieza (Golden Frieza)": {
+    "texture": "/assets/characters/frieza__golden_frieza_.png",
+    "file": "frieza__golden_frieza_"
+  },
+  "Gogeta (Super Saiyan 4)": {
+    "texture": "/assets/characters/gogeta__super_saiyan_4_.png",
+    "file": "gogeta__super_saiyan_4_"
+  },
+  "Gogeta (Super Saiyan Blue)": {
+    "texture": "/assets/characters/gogeta__super_saiyan_blue_.png",
+    "file": "gogeta__super_saiyan_blue_"
+  },
+  "Gohan (Adult)": {
+    "texture": "/assets/characters/gohan__adult_.png",
+    "file": "gohan__adult_"
+  },
+  "Gohan (Adult) (2)": {
+    "texture": "/assets/characters/gohan__adult___2_.png",
+    "file": "gohan__adult___2_"
+  },
+  "Gohan (Kid)": {
+    "texture": "/assets/characters/gohan__kid_.png",
+    "file": "gohan__kid_"
+  },
+  "Gohan (Teen, Super Saiyan 2)": {
+    "texture": "/assets/characters/gohan__teen__super_saiyan_2_.png",
+    "file": "gohan__teen__super_saiyan_2_"
+  },
+  "Goku (Base Form)": {
+    "texture": "/assets/characters/goku__base_form_.png",
+    "file": "goku__base_form_"
+  },
+  "Goku (Base Form) (2)": {
+    "texture": "/assets/characters/goku__base_form___2_.png",
+    "file": "goku__base_form___2_"
+  },
+  "Goku (GT)": {
+    "texture": "/assets/characters/goku__gt_.png",
+    "file": "goku__gt_"
+  },
+  "Goku (Super Saiyan 1, Torn Gi)": {
+    "texture": "/assets/characters/goku__super_saiyan_1__torn_gi_.png",
+    "file": "goku__super_saiyan_1__torn_gi_"
+  },
+  "Goku (Super Saiyan 3)": {
+    "texture": "/assets/characters/goku__super_saiyan_3_.png",
+    "file": "goku__super_saiyan_3_"
+  },
+  "Goku (Super Saiyan 4)": {
+    "texture": "/assets/characters/goku__super_saiyan_4_.png",
+    "file": "goku__super_saiyan_4_"
+  },
+  "Goku (Super Saiyan Blue)": {
+    "texture": "/assets/characters/goku__super_saiyan_blue_.png",
+    "file": "goku__super_saiyan_blue_"
+  },
+  "Goku (Super Saiyan Blue, Whis Gi)": {
+    "texture": "/assets/characters/goku__super_saiyan_blue__whis_gi_.png",
+    "file": "goku__super_saiyan_blue__whis_gi_"
+  },
+  "Goku (Super Saiyan)": {
+    "texture": "/assets/characters/goku__super_saiyan_.png",
+    "file": "goku__super_saiyan_"
+  },
+  "Goku (Ultra Instinct)": {
+    "texture": "/assets/characters/goku__ultra_instinct_.png",
+    "file": "goku__ultra_instinct_"
+  },
+  "Goku Black": {
+    "texture": "/assets/characters/goku_black.png",
+    "file": "goku_black"
+  },
+  "Goku Black (Super Saiyan Rose)": {
+    "texture": "/assets/characters/goku_black__super_saiyan_rose_.png",
+    "file": "goku_black__super_saiyan_rose_"
+  },
+  "Gotenks (Super Saiyan 3)": {
+    "texture": "/assets/characters/gotenks__super_saiyan_3_.png",
+    "file": "gotenks__super_saiyan_3_"
+  },
+  "Great Saiyaman": {
+    "texture": "/assets/characters/great_saiyaman.png",
+    "file": "great_saiyaman"
+  },
+  "Great Saiyaman (w_ Helmet)": {
+    "texture": "/assets/characters/great_saiyaman__w__helmet_.png",
+    "file": "great_saiyaman__w__helmet_"
+  },
+  "Guldo": {
+    "texture": "/assets/characters/guldo.png",
+    "file": "guldo"
+  },
+  "Hercule": {
+    "texture": "/assets/characters/hercule.png",
+    "file": "hercule"
+  },
+  "Hit": {
+    "texture": "/assets/characters/hit.png",
+    "file": "hit"
+  },
+  "Jamemba": {
+    "texture": "/assets/characters/jamemba.png",
+    "file": "jamemba"
+  },
+  "Jeice": {
+    "texture": "/assets/characters/jeice.png",
+    "file": "jeice"
+  },
+  "Jiren": {
+    "texture": "/assets/characters/jiren.png",
+    "file": "jiren"
+  },
+  "Kefla": {
+    "texture": "/assets/characters/kefla.png",
+    "file": "kefla"
+  },
+  "Kid Buu": {
+    "texture": "/assets/characters/kid_buu.png",
+    "file": "kid_buu"
+  },
+  "Krillin (2)": {
+    "texture": "/assets/characters/krillin__2_.png",
+    "file": "krillin__2_"
+  },
+  "Krillin (Police Officer) (2)": {
+    "texture": "/assets/characters/krillin__police_officer___2_.png",
+    "file": "krillin__police_officer___2_"
+  },
+  "Majin Buu": {
+    "texture": "/assets/characters/majin_buu.png",
+    "file": "majin_buu"
+  },
+  "Master Roshi": {
+    "texture": "/assets/characters/master_roshi.png",
+    "file": "master_roshi"
+  },
+  "Nappa": {
+    "texture": "/assets/characters/nappa.png",
+    "file": "nappa"
+  },
+  "Nappa (2)": {
+    "texture": "/assets/characters/nappa__2_.png",
+    "file": "nappa__2_"
+  },
+  "Piccolo (2)": {
+    "texture": "/assets/characters/piccolo__2_.png",
+    "file": "piccolo__2_"
+  },
+  "Piccolo (Cape) (2)": {
+    "texture": "/assets/characters/piccolo__cape___2_.png",
+    "file": "piccolo__cape___2_"
+  },
+  "Piccolo (Postboy)": {
+    "texture": "/assets/characters/piccolo__postboy_.png",
+    "file": "piccolo__postboy_"
+  },
+  "Recoome": {
+    "texture": "/assets/characters/recoome.png",
+    "file": "recoome"
+  },
+  "Saibaman": {
+    "texture": "/assets/characters/saibaman.png",
+    "file": "saibaman"
+  },
+  "Super Baby 2": {
+    "texture": "/assets/characters/super_baby_2.png",
+    "file": "super_baby_2"
+  },
+  "Tien": {
+    "texture": "/assets/characters/tien.png",
+    "file": "tien"
+  },
+  "Tien (2)": {
+    "texture": "/assets/characters/tien__2_.png",
+    "file": "tien__2_"
+  },
+  "Tien (Gi)": {
+    "texture": "/assets/characters/tien__gi_.png",
+    "file": "tien__gi_"
+  },
+  "Trunks (Casual)": {
+    "texture": "/assets/characters/trunks__casual_.png",
+    "file": "trunks__casual_"
+  },
+  "Trunks (Super Saiyan)": {
+    "texture": "/assets/characters/trunks__super_saiyan_.png",
+    "file": "trunks__super_saiyan_"
+  },
+  "Vegeta (Base Form)": {
+    "texture": "/assets/characters/vegeta__base_form_.png",
+    "file": "vegeta__base_form_"
+  },
+  "Vegeta (Majin)": {
+    "texture": "/assets/characters/vegeta__majin_.png",
+    "file": "vegeta__majin_"
+  },
+  "Vegeta (Super Saiyan Blue)": {
+    "texture": "/assets/characters/vegeta__super_saiyan_blue_.png",
+    "file": "vegeta__super_saiyan_blue_"
+  },
+  "Vegeta (Super Saiyan Blue, Whis Armor)": {
+    "texture": "/assets/characters/vegeta__super_saiyan_blue__whis_armor_.png",
+    "file": "vegeta__super_saiyan_blue__whis_armor_"
+  },
+  "Vegeta (Super Saiyan)": {
+    "texture": "/assets/characters/vegeta__super_saiyan_.png",
+    "file": "vegeta__super_saiyan_"
+  },
+  "Vegito (Base Form)": {
+    "texture": "/assets/characters/vegito__base_form_.png",
+    "file": "vegito__base_form_"
+  },
+  "Vegito (Super Saiyan Blue)": {
+    "texture": "/assets/characters/vegito__super_saiyan_blue_.png",
+    "file": "vegito__super_saiyan_blue_"
+  },
+  "Videl (Long Hair)": {
+    "texture": "/assets/characters/videl__long_hair_.png",
+    "file": "videl__long_hair_"
+  },
+  "Videl (Short Hair)": {
+    "texture": "/assets/characters/videl__short_hair_.png",
+    "file": "videl__short_hair_"
+  },
+  "Whis": {
+    "texture": "/assets/characters/whis.png",
+    "file": "whis"
+  },
+  "Yamcha (Casual)": {
+    "texture": "/assets/characters/yamcha__casual_.png",
+    "file": "yamcha__casual_"
+  },
+  "Zamasu": {
+    "texture": "/assets/characters/zamasu.png",
+    "file": "zamasu"
+  },
+  "Vegeta (Ultra Ego)": {
+    "texture": "/assets/characters/vegeta__ultra_ego_.png",
+    "file": "vegeta__ultra_ego_"
+  }
+}
