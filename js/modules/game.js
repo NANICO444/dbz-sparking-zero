@@ -23,7 +23,7 @@ let menuMusicPlaying=false;
 let musicaJogo;
 let musicReady=false;
 (function(){
-    musicaJogo=new Audio('/assets/audio/asset_1.mp3');
+    musicaJogo=new Audio('https://drive.google.com/uc?export=download&id=1uCnSlQyWCxGLzaiLwaC7EqoRwhPKgpC5');
     musicaJogo.loop=true;
     musicaJogo.volume=1.0;
     musicaJogo.addEventListener('canplaythrough',function(){
