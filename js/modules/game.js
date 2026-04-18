@@ -19,43 +19,29 @@ function osc(type,freq,dur,vol){
 // ======== AUDIO SYSTEM — EMBEDDED MP3 ========
 let menuMusicPlaying=false;
 
-// Bokurano by Eve — loaded from file
-let musicaJogo;
-let musicReady=false;
-(function(){
-    musicaJogo=new Audio('https://drive.google.com/uc?export=download&id=1uCnSlQyWCxGLzaiLwaC7EqoRwhPKgpC5');
-    musicaJogo.loop=true;
-    musicaJogo.volume=1.0;
-    musicaJogo.addEventListener('canplaythrough',function(){
-        musicReady=true;
-        console.log('[MUSIC] Bokurano loaded!');
-    });
-    musicaJogo.load();
-})();
+// Music system - procedural BGM (replaced external MP3)
+let musicaJogo = null;
+let musicReady = true; // Always ready since procedural
 
 function playMenuMusic(){
-    if(musicReady){
-        musicaJogo.play().catch(function(e){console.log('[MUSIC] blocked, click to start');});
-        menuMusicPlaying=true;
-    }
+    if(typeof window._playMenuBGM === 'function') window._playMenuBGM();
+    menuMusicPlaying=true;
 }
 
 function stopMenuMusic(){
-    musicaJogo.pause();
+    if(typeof window._stopMenuBGM === 'function') window._stopMenuBGM();
     menuMusicPlaying=false;
 }
 
 // Start on first user interaction
 function startMusic(){
-    if(!menuMusicPlaying && musicReady){
-        musicaJogo.play().then(function(){
-            menuMusicPlaying=true;
-            console.log('[MUSIC] Bokurano playing!');
-        }).catch(function(){});
+    if(!menuMusicPlaying){
+        if(actx && actx.state === 'suspended') actx.resume();
+        playMenuMusic();
     }
 }
-document.addEventListener('click',startMusic);
-document.addEventListener('keydown',startMusic);
+document.addEventListener('click',startMusic,{once:false});
+document.addEventListener('keydown',startMusic,{once:false});
 
 // ======== MENU SPARKING ZERO ========
 let gameMode='vscpu',isLocalMultiplayer=false;
@@ -4938,4 +4924,35 @@ function sbStartHorrorMusic(){}
 function sbStopHorrorMusic(){}
 
 // Ring out: handled directly in updateP1/updateCPU
+
+// ============ PAUSE SYSTEM ============
+var gamePaused = false;
+function togglePause(){
+    if(gameOver || !gameStarted) return;
+    gamePaused = !gamePaused;
+    var ps = document.getElementById('pauseScreen');
+    if(ps) ps.style.display = gamePaused ? 'flex' : 'none';
+}
+function backToMenuFromPause(){
+    gamePaused = false;
+    var ps = document.getElementById('pauseScreen');
+    if(ps) ps.style.display = 'none';
+    if(typeof backToMenu === 'function') backToMenu();
+}
+document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && gameStarted && !gameOver) togglePause();
+});
+
+// ============ VICTORY SCREEN ============
+function showVictoryScreen(winner, loser){
+    var vs = document.getElementById('victoryScreen');
+    if(!vs) return;
+    var wn = document.getElementById('winnerName');
+    var wt = document.getElementById('winText');
+    var ms = document.getElementById('matchStats');
+    if(wn) wn.textContent = winner;
+    if(wt) wt.textContent = 'VENCE!';
+    if(ms) ms.innerHTML = 'Tempo de luta: ' + Math.floor((Date.now() - (window._matchStartTime||Date.now()))/1000) + 's';
+    setTimeout(function(){ vs.style.display = 'flex'; }, 2500);
+}
 

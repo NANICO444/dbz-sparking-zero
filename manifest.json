@@ -1,0 +1,17 @@
+{
+  "name": "Dragon Ball Sparking Zero",
+  "short_name": "DBZ Sparking",
+  "description": "Dragon Ball Sparking Zero - Browser Fighting Game V2.0",
+  "start_url": "/",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "theme_color": "#ff6b00",
+  "background_color": "#000000",
+  "icons": [
+    {
+      "src": "/assets/images/asset_0.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
